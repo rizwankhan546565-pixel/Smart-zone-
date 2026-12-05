@@ -12,7 +12,7 @@ h1{text-align:center;color:#6a00ff}
 .btns button{padding:8px 14px;margin:3px;border:none;border-radius:20px;background:white}
 .btns button.active{background:#6a00ff;color:white}
 .card{background:white;padding:15px;margin:10px 0;border-radius:12px;box-shadow:0 2px 5px #ccc}
-.card button{background:#6a00ff;color:white;border:none;padding:8px 15px;border-radius:8px;margin-top:8px}
+.card button{background:#00c853;color:white;border:none;padding:8px 15px;border-radius:8px;margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -33,24 +33,15 @@ let list=document.getElementById('list');
 function addCard(num,cat,name,desc){
 let d=document.createElement('div');
 d.className='card'; d.dataset.cat=cat;
-d.innerHTML='<b>'+num+'. '+name+' '+num+'</b><br>'+desc+'<br><button>Download</button>';
+d.innerHTML='<b>'+num+'. '+name+'</b><br>'+desc+'<br><button onclick="goDownload(\''+name+'\')">⬇ Download</button>';
 list.appendChild(d);
 }
-// 500 APPS
-for(let i=1;i<=500;i++){
-let name=appNames[i%appNames.length];
-addCard(i,'app',name,'App');
+function goDownload(name){
+window.open('https://play.google.com/store/search?q='+encodeURIComponent(name)+'&c=apps','_blank');
 }
-// 500 GAMES
-for(let i=1;i<=500;i++){
-let name=gameNames[i%gameNames.length];
-addCard(500+i,'game',name,'Game');
-}
-// 50 EDITORS extra
-for(let i=1;i<=50;i++){
-let name=editorNames[i%editorNames.length];
-addCard(1000+i,'editor',name,'Editor');
-}
+for(let i=1;i<=500;i++){ addCard(i,'app',appNames[i%appNames.length],'App'); }
+for(let i=1;i<=500;i++){ addCard(500+i,'game',gameNames[i%gameNames.length],'Game'); }
+for(let i=1;i<=50;i++){ addCard(1000+i,'editor',editorNames[i%editorNames.length],'Editor'); }
 let curCat='all';
 function filterCat(cat,btn){
 curCat=cat;
