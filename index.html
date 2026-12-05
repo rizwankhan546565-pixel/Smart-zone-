@@ -3,7 +3,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMART ZONE</title>
+<title>SMART ZONE - 1000 Apps</title>
 <style>
 body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
 h1{text-align:center;color:#6a00ff}
@@ -16,25 +16,41 @@ h1{text-align:center;color:#6a00ff}
 </style>
 </head>
 <body>
-<h1>SMART ZONE</h1>
-<input id="search" placeholder="Search Apps... 🔍" oninput="mySearch()">
+<h1>SMART ZONE - 1000</h1>
+<input id="search" placeholder="Search 1000 Apps... 🔍" oninput="mySearch()">
 <div class="btns">
-<button class="active" onclick="filterCat('all',this)">All</button>
-<button onclick="filterCat('app',this)">Apps</button>
-<button onclick="filterCat('game',this)">Games</button>
+<button class="active" onclick="filterCat('all',this)">All 1000</button>
+<button onclick="filterCat('app',this)">Apps 500</button>
+<button onclick="filterCat('game',this)">Games 500</button>
 <button onclick="filterCat('editor',this)">Editor</button>
 </div>
-<div id="list">
-<div class="card" data-cat="app"><b>WhatsApp</b><br>Chat App<br><button>Download</button></div>
-<div class="card" data-cat="app"><b>TikTok</b><br>Video App<br><button>Download</button></div>
-<div class="card" data-cat="app"><b>YouTube</b><br>Video App<br><button>Download</button></div>
-<div class="card" data-cat="app"><b>Facebook</b><br>Social App<br><button>Download</button></div>
-<div class="card" data-cat="game"><b>PUBG Game</b><br>Action Game<br><button>Download</button></div>
-<div class="card" data-cat="game"><b>Free Fire</b><br>Action Game<br><button>Download</button></div>
-<div class="card" data-cat="editor"><b>CapCut</b><br>Video Editor<br><button>Download</button></div>
-<div class="card" data-cat="app"><b>Instagram</b><br>Social App<br><button>Download</button></div>
-</div>
+<div id="list"></div>
 <script>
+let appNames=["WhatsApp","TikTok","YouTube","Facebook","Instagram","Snapchat","Telegram","Spotify","Netflix","Daraz","Foodpanda","JazzCash","Easypaisa","Gmail","Chrome","Maps","Shareit","IMO","Zoom","Drive","Messenger","Twitter X","Likee","Snack Video","Pinterest","Careem","inDrive","Yango","OLX","Temu","ChatGPT"];
+let gameNames=["PUBG Mobile","Free Fire","GTA 5","Subway Surfers","Temple Run","Ludo King","Candy Crush","Car Racing","Minecraft","Clash of Clans","Call of Duty","8 Ball Pool","Dream League","Real Cricket","Bike Racing","Truck Simulator","Among Us","Stumble Guys","Brawl Stars","Traffic Rider","GTA San Andreas","Hill Climb","Talking Tom","Angry Birds","Chess","Carrom Pool","Teen Patti","Ludo Star","Mini Militia","WCC Cricket"];
+let editorNames=["CapCut","Alight Motion","PicsArt","Kinemaster","VN Editor","Snapseed","Lightroom","Canva","InShot","Remini","FaceApp","PowerDirector"];
+let list=document.getElementById('list');
+function addCard(num,cat,name,desc){
+let d=document.createElement('div');
+d.className='card'; d.dataset.cat=cat;
+d.innerHTML='<b>'+num+'. '+name+' '+num+'</b><br>'+desc+'<br><button>Download</button>';
+list.appendChild(d);
+}
+// 500 APPS
+for(let i=1;i<=500;i++){
+let name=appNames[i%appNames.length];
+addCard(i,'app',name,'App');
+}
+// 500 GAMES
+for(let i=1;i<=500;i++){
+let name=gameNames[i%gameNames.length];
+addCard(500+i,'game',name,'Game');
+}
+// 50 EDITORS extra
+for(let i=1;i<=50;i++){
+let name=editorNames[i%editorNames.length];
+addCard(1000+i,'editor',name,'Editor');
+}
 let curCat='all';
 function filterCat(cat,btn){
 curCat=cat;
