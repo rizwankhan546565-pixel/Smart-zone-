@@ -12,9 +12,8 @@ h1{text-align:center;color:#6a00ff}
 .btns button{padding:8px 14px;margin:3px;border:none;border-radius:20px;background:white}
 .btns button.active{background:#6a00ff;color:white}
 .card{background:white;padding:12px;margin:10px 0;border-radius:12px;box-shadow:0 2px 5px #ccc;display:flex;align-items:center;gap:12px}
-.icon{width:55px;height:55px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;color:white;font-weight:bold}
+.icon{width:55px;height:55px;min-width:55px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:white}
 .info{flex:1}
-.info b{font-size:16px}
 .card button{background:#00c853;color:white;border:none;padding:8px 12px;border-radius:8px;font-weight:bold}
 </style>
 </head>
@@ -29,30 +28,22 @@ h1{text-align:center;color:#6a00ff}
 </div>
 <div id="list"></div>
 <script>
-let appNames=["WhatsApp💬","TikTok🎵","YouTube▶️","Facebook📘","Instagram📸","Snapchat👻","Telegram✈️","Spotify🎧","Netflix🎬","Daraz🛒","Foodpanda🍔","JazzCash💰","Easypaisa💳","Gmail📧","Chrome🌐","Maps🗺️","Shareit🔄","IMO📹","Zoom🎥","Drive💾","Messenger💬","Twitter X🐦","Likee🎥","Snack Video🎬","Pinterest📌","Careem🚕","inDrive🚗","Yango🚖","OLX🛍️","Temu🛒","ChatGPT🤖"];
-let gameNames=["PUBG Mobile🔫","Free Fire🔥","GTA 5🚗","Subway Surfers🏃","Temple Run🏃","Ludo King🎲","Candy Crush🍬","Car Racing🏎️","Minecraft⛏️","Clash of Clans⚔️","Call of Duty🎯","8 Ball Pool🎱","Dream League⚽","Real Cricket🏏","Bike Racing🏍️","Truck Simulator🚚","Among Us👽","Stumble Guys🤪","Brawl Stars⭐","Traffic Rider🏍️","GTA San Andreas🚔","Hill Climb🚙","Talking Tom🐱","Angry Birds🐦","Chess♟️","Carrom Pool🎯","Teen Patti🃏","Ludo Star🎲","Mini Militia🔫","WCC Cricket🏏"];
-let editorNames=["CapCut✂️","Alight Motion🎬","PicsArt🎨","Kinemaster🎥","VN Editor✂️","Snapseed📷","Lightroom📸","Canva🎨","InShot🎬","Remini✨","FaceApp😀","PowerDirector🎬"];
-let colors=["#25D366","#000000","#FF0000","#1877F2","#E1306C","#FFFC00","#0088CC","#1DB954","#E50914","#F85606","#FF6A00","#FF5722","#FF5722","#EA4335","#4285F4","#34A853","#00A8FF","#2D8CFF","#2D8CFF","#4285F4","#0084FF","#000000","#FF0050","#FFD700","#E60023","#00A651","#00C853","#FF0000","#3D5AFE","#FF6A00","#10A37F"];
+let appNames=["WhatsApp","TikTok","YouTube","Facebook","Instagram","Snapchat","Telegram","Spotify","Netflix","Daraz","Foodpanda","JazzCash","Easypaisa","Gmail","Chrome","Maps","Shareit","IMO","Zoom","Drive","Messenger","Twitter X","Likee","Snack Video","Pinterest","Careem","inDrive","Yango","OLX","Temu","ChatGPT"];
+let gameNames=["PUBG Mobile","Free Fire","GTA 5","Subway Surfers","Temple Run","Ludo King","Candy Crush","Car Racing","Minecraft","Clash of Clans","Call of Duty","8 Ball Pool","Dream League","Real Cricket","Bike Racing","Truck Simulator","Among Us","Stumble Guys","Brawl Stars","Traffic Rider","GTA San Andreas","Hill Climb","Talking Tom","Angry Birds","Chess","Carrom Pool","Teen Patti","Ludo Star","Mini Militia","WCC Cricket"];
+let editorNames=["CapCut","Alight Motion","PicsArt","Kinemaster","VN Editor","Snapseed","Lightroom","Canva","InShot","Remini","FaceApp","PowerDirector"];
+let colors=["#25D366","#000000","#FF0000","#1877F2","#E1306C","#FFFC00","#0088CC","#1DB954","#E50914","#F85606","#FF6A00","#FF5722","#EA4335","#4285F4","#34A853","#00A8FF","#2D8CFF","#FF9800","#9C27B0","#009688"];
 let list=document.getElementById('list');
-function getIcon(name,cat){
-let emoji=name.split(/(\d)/)[0];
-let clean=name.replace(/[^A-Za-z ]/g,'').trim();
-let letter=clean.charAt(0);
-let em = name.match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu);
-let icon = em ? em.join('') : letter;
-return icon;
-}
 function addCard(num,cat,name,desc,color){
-let icon=getIcon(name,cat);
+let letter=name.charAt(0);
 let d=document.createElement('div');
 d.className='card'; d.dataset.cat=cat;
-d.innerHTML='<div class="icon" style="background:'+color+'">'+icon+'</div><div class="info"><b>'+num+'. '+name.replace(/[^A-Za-z0-9 ]/g,'').trim()+'</b><br>'+desc+'</div><button onclick="goDownload(\''+name.replace(/[^A-Za-z0-9 ]/g,'').trim()+'\')">⬇ Download</button>';
+d.innerHTML='<div class="icon" style="background:'+color+'">'+letter+'</div><div class="info"><b>'+num+'. '+name+'</b><br>'+desc+'</div><button onclick="goDownload(\''+name+'\')">⬇ Download</button>';
 list.appendChild(d);
 }
 function goDownload(name){ window.open('https://play.google.com/store/search?q='+encodeURIComponent(name)+'&c=apps','_blank'); }
-for(let i=1;i<=500;i++){ let n=appNames[i%appNames.length]; addCard(i,'app',n,'App',colors[i%colors.length]); }
-for(let i=1;i<=500;i++){ let n=gameNames[i%gameNames.length]; addCard(500+i,'game',n,'Game',colors[(i+5)%colors.length]); }
-for(let i=1;i<=50;i++){ let n=editorNames[i%editorNames.length]; addCard(1000+i,'editor',n,'Editor','#6a00ff'); }
+for(let i=1;i<=500;i++){ addCard(i,'app',appNames[i%appNames.length],'App',colors[i%colors.length]); }
+for(let i=1;i<=500;i++){ addCard(500+i,'game',gameNames[i%gameNames.length],'Game',colors[(i+5)%colors.length]); }
+for(let i=1;i<=50;i++){ addCard(1000+i,'editor',editorNames[i%editorNames.length],'Editor','#6a00ff'); }
 let curCat='all';
 function filterCat(cat,btn){ curCat=cat; document.querySelectorAll('.btns button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); mySearch(); }
 function mySearch(){ let s=document.getElementById('search').value.toLowerCase(); document.querySelectorAll('.card').forEach(c=>{ let okText=c.innerText.toLowerCase().includes(s); let okCat=(curCat=='all' || c.dataset.cat==curCat); c.style.display=(okText && okCat)?'flex':'none'; }); }
