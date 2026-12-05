@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,31 +8,46 @@
 body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
 h1{text-align:center;color:#6a00ff}
 #search{width:95%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.btns{text-align:center;margin:10px 0}
+.btns button{padding:8px 14px;margin:3px;border:none;border-radius:20px;background:white}
+.btns button.active{background:#6a00ff;color:white}
 .card{background:white;padding:15px;margin:10px 0;border-radius:12px;box-shadow:0 2px 5px #ccc}
-.card b{font-size:18px}
 .card button{background:#6a00ff;color:white;border:none;padding:8px 15px;border-radius:8px;margin-top:8px}
 </style>
 </head>
 <body>
 <h1>SMART ZONE</h1>
 <input id="search" placeholder="Search Apps... 🔍" oninput="mySearch()">
-
-<div id="list">
-<div class="card"><b>WhatsApp</b><br>Chat App<br><button>Download</button></div>
-<div class="card"><b>TikTok</b><br>Video App<br><button>Download</button></div>
-<div class="card"><b>YouTube</b><br>Video App<br><button>Download</button></div>
-<div class="card"><b>Facebook</b><br>Social App<br><button>Download</button></div>
-<div class="card"><b>PUBG Game</b><br>Action Game<br><button>Download</button></div>
-<div class="card"><b>Free Fire</b><br>Action Game<br><button>Download</button></div>
-<div class="card"><b>CapCut</b><br>Video Editor<br><button>Download</button></div>
-<div class="card"><b>Instagram</b><br>Social App<br><button>Download</button></div>
+<div class="btns">
+<button class="active" onclick="filterCat('all',this)">All</button>
+<button onclick="filterCat('app',this)">Apps</button>
+<button onclick="filterCat('game',this)">Games</button>
+<button onclick="filterCat('editor',this)">Editor</button>
 </div>
-
+<div id="list">
+<div class="card" data-cat="app"><b>WhatsApp</b><br>Chat App<br><button>Download</button></div>
+<div class="card" data-cat="app"><b>TikTok</b><br>Video App<br><button>Download</button></div>
+<div class="card" data-cat="app"><b>YouTube</b><br>Video App<br><button>Download</button></div>
+<div class="card" data-cat="app"><b>Facebook</b><br>Social App<br><button>Download</button></div>
+<div class="card" data-cat="game"><b>PUBG Game</b><br>Action Game<br><button>Download</button></div>
+<div class="card" data-cat="game"><b>Free Fire</b><br>Action Game<br><button>Download</button></div>
+<div class="card" data-cat="editor"><b>CapCut</b><br>Video Editor<br><button>Download</button></div>
+<div class="card" data-cat="app"><b>Instagram</b><br>Social App<br><button>Download</button></div>
+</div>
 <script>
+let curCat='all';
+function filterCat(cat,btn){
+curCat=cat;
+document.querySelectorAll('.btns button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+mySearch();
+}
 function mySearch(){
 let s=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(s)?'':'none';
+let okText=c.innerText.toLowerCase().includes(s);
+let okCat=(curCat=='all' || c.dataset.cat==curCat);
+c.style.display=(okText && okCat)?'':'none';
 });
 }
 </script>
