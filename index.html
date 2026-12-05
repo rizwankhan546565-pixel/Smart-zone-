@@ -1,67 +1,34 @@
-<!doctype html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08743d"><meta name="description" content="Smart Zone — discover apps, games, videos and social platforms in one place.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>Smart Zone</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Zone - Apps, Games, Videos & Social</title>
 <style>
-:root{color-scheme:light;--g:#08743d;--g2:#19a45b;--p:#eaf7ef;--ink:#173326;--muted:#718278;--line:#e4eee7}
-*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,#075d32,#20a45c);color:white;padding:20px 17px 24px;border-radius:0 0 26px 26px;box-shadow:0 8px 24px #0b6d3a24}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:45px;height:45px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-weight:900;font-size:22px;border:1px solid #ffffff55}.brand h1{margin:0;font-size:23px}.brand small{opacity:.86}.tagline{margin:17px 0 13px;font-size:20px;font-weight:800}
-.search{display:flex;background:white;border-radius:15px;padding:0 13px;align-items:center;gap:9px;color:var(--g)}input{border:0;outline:0;width:100%;padding:15px 0;font-size:15px;color:var(--ink);background:transparent}
-main{max-width:780px;margin:auto;padding:17px 15px 100px}.head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 11px}.head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:13px 3px;color:var(--ink);font:inherit;cursor:pointer}.cat span{display:block;font-size:24px;margin-bottom:5px}.cat b{font-size:12px}
-.banner{margin-top:16px;background:linear-gradient(110deg,#ddf3e4,#f2fbf4);border:1px solid #d4ecdc;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}.banner strong{font-size:16px}.banner p{margin:5px 0 0;color:#52705d;font-size:12px}.banner span{font-size:32px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:white;border:1px solid var(--line);border-radius:16px;padding:11px;display:flex;align-items:center;gap:9px;min-width:0}.appicon{width:43px;height:43px;border-radius:13px;background:var(--p);display:grid;place-items:center;font-size:22px;flex:none}.details{min-width:0;flex:1}.details b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.details small{color:var(--muted);font-size:10px}.open{display:inline-block;color:var(--g);font-size:10px;font-weight:800;text-decoration:none;margin-top:4px}.fav{border:0;background:transparent;color:#9aa69e;font-size:20px;padding:3px;cursor:pointer}.fav.on{color:#e3a323}.empty{display:none;text-align:center;color:var(--muted);padding:25px 10px;background:white;border-radius:15px}
-.online{display:none;margin-top:13px;background:#eaf7ef;border:1px solid #cfe9d8;border-radius:15px;padding:13px}.online p{margin:0 0 9px;font-size:12px}.online a{display:inline-block;background:var(--g);color:white;text-decoration:none;padding:10px 13px;border-radius:10px;font-size:12px;font-weight:800}
-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:4}nav button{border:0;background:none;color:#728078;font:inherit;font-size:10px;display:grid;gap:3px;justify-items:center;cursor:pointer}nav button span{font-size:20px}nav button.active{color:var(--g);font-weight:850}
-footer{text-align:center;color:#87958c;font-size:10px;padding:24px 8px}.notice{font-size:11px;color:#66786d;line-height:1.5;margin-top:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{gap:13px}}
-</style></head>
+body{margin:0;font-family:Arial;background:#f0f2f5}
+.top{background:#6a00ff;color:#fff;padding:18px;text-align:center}
+.top h1{margin:0;font-size:28px}
+.top p{margin:5px 0 0;font-size:13px;opacity:.9}
+.search{padding:12px}
+.search input{width:100%;padding:13px;border-radius:25px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+.tabs{display:flex;gap:8px;overflow:auto;padding:0 12px}
+.tabs span{background:#fff;padding:9px 15px;border-radius:20px;white-space:nowrap;font-weight:bold;font-size:14px}
+.card{background:#fff;margin:12px;padding:15px;border-radius:16px;box-shadow:0 2px 8px #0001}
+.card h3{margin:0 0 5px}
+.card p{color:#555;margin:0 0 10px;font-size:14px}
+.btn{background:#6a00ff;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:bold}
+.footer{text-align:center;color:#777;padding:10px;font-size:13px}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">SZ</div><div><h1>Smart Zone</h1><small>Everything in one place</small></div></div><div class="tagline">Discover your digital world ✨</div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search apps, games, videos..." autocomplete="off"></label></header>
-<main>
-<div class="head"><h2>Explore categories</h2><span class="muted">Choose a section</span></div>
-<div class="cats">
-<button class="cat" data-cat="Apps"><span>📱</span><b>Apps</b></button><button class="cat" data-cat="Games"><span>🎮</span><b>Games</b></button><button class="cat" data-cat="Videos"><span>🎬</span><b>Videos</b></button><button class="cat" data-cat="Social"><span>💬</span><b>Social</b></button>
-</div>
-<div class="banner"><div><strong>Welcome to Smart Zone</strong><p>Discover popular platforms and trusted official sources.</p></div><span>🚀</span></div>
-<div class="head"><h2 id="listTitle">Popular picks</h2><span class="muted" id="count"></span></div>
-<div class="grid" id="items"></div><div class="empty" id="empty">No matching saved items. Try another search.</div>
-<div class="online" id="online"><p>Search the wider Google Play catalogue. Results open on Google Play.</p><a id="playSearch" href="https://play.google.com/store" target="_blank" rel="noopener">SEARCH GOOGLE PLAY ↗</a></div>
-<p class="notice">Smart Zone links to official services and app stores. App availability and age requirements are set by each provider. Smart Zone does not host APK files or promise earnings.</p>
-<footer>Smart Zone · Green & White Edition<br>Use official sources for safe downloads.</footer>
-</main>
-<nav><button class="active" data-nav="All"><span>⌂</span>Home</button><button data-nav="Apps"><span>▦</span>Apps</button><button data-nav="Games"><span>🎮</span>Games</button><button data-nav="Videos"><span>▶</span>Videos</button><button data-nav="Social"><span>♡</span>Social</button><button data-nav="Saved"><span>★</span>Saved</button></nav>
-<script>
-const catalog=[
-["Google Play Store","Apps","▶️","Official Android app store","https://play.google.com/store"],
-["Google Maps","Apps","🗺️","Maps and navigation","https://maps.google.com"],
-["Google Chrome","Apps","🌐","Web browser","https://www.google.com/chrome/"],
-["Gmail","Apps","✉️","Email service","https://mail.google.com"],
-["Google Photos","Apps","🌄","Photo storage and sharing","https://photos.google.com"],
-["Google Drive","Apps","☁️","Cloud file storage","https://drive.google.com"],
-["YouTube","Videos","▶","Videos and creators","https://www.youtube.com"],
-["YouTube Kids","Videos","🧸","Video experience for children","https://www.youtubekids.com"],
-["Netflix","Videos","🎞️","Streaming service","https://www.netflix.com"],
-["Spotify","Videos","🎧","Music and podcasts","https://www.spotify.com"],
-["Google Play Games","Games","🎮","Discover Android games","https://play.google.com/store/games"],
-["Steam","Games","🕹️","PC games platform","https://store.steampowered.com"],
-["Roblox","Games","🧱","Online game platform","https://www.roblox.com"],
-["Minecraft","Games","⛏️","Sandbox game","https://www.minecraft.net"],
-["WhatsApp","Social","💬","Messaging platform","https://www.whatsapp.com"],
-["Instagram","Social","📸","Photo and video sharing","https://www.instagram.com"],
-["TikTok","Social","🎵","Short-form videos","https://www.tiktok.com"],
-["Facebook","Social","ⓕ","Social networking","https://www.facebook.com"],
-["Snapchat","Social","👻","Messaging and stories","https://www.snapchat.com"],
-["Telegram","Social","✈️","Messaging platform","https://telegram.org"]
-];
-const $=id=>document.getElementById(id),search=$("search");let category="All",saved=JSON.parse(localStorage.getItem("sz_saved")||"[]");
-function render(){let q=search.value.trim().toLowerCase();let data=catalog.filter(x=>(category==="All"||category==="Saved"&&saved.includes(x[0])||x[1]===category)&&(!q||x.join(" ").toLowerCase().includes(q)));$("items").innerHTML=data.map(x=>`<article class="item"><div class="appicon">${x[2]}</div><div class="details"><b>${x[0]}</b><small>${x[3]}</small><br><a class="open" href="${x[4]}" target="_blank" rel="noopener">OPEN OFFICIAL SITE ↗</a></div><button class="fav ${saved.includes(x[0])?"on":""}" aria-label="Save ${x[0]}" data-save="${x[0]}">${saved.includes(x[0])?"★":"☆"}</button></article>`).join("");$("empty").style.display=data.length?"none":"block";$("count").textContent=data.length+" items";$("listTitle").textContent=category==="All"?"Popular picks":category==="Saved"?"Saved items":category+" picks";$("online").style.display=q?"block":"none";$("playSearch").href="https://play.google.com/store/search?q="+encodeURIComponent(search.value.trim())+"&c="+(category==="Games"?"games":"apps");document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===category))}
-function setCategory(c){category=c;render()}
-search.addEventListener("input",render);document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.cat)));document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.nav)));
-$("items").addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(!b)return;const n=b.dataset.save;saved=saved.includes(n)?saved.filter(v=>v!==n):[...saved,n];localStorage.setItem("sz_saved",JSON.stringify(saved));render()});
-if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();
-</script></body></html>
+<div class="top"><h1>SMART ZONE</h1><p>Apps | Games | Videos | Social | Websites</p></div>
+<div class="search"><input placeholder="Search Apps, Games, Videos..."></div>
+<div class="tabs"><span>🔥 For You</span><span>📱 Apps</span><span>🎮 Games</span><span>🎬 Videos</span><span>👥 Social</span><span>🌐 Websites</span></div>
+<div class="card"><h3>📱 Top Apps</h3><p>WhatsApp, TikTok, CapCut, Instagram</p><button class="btn">Explore Apps</button></div>
+<div class="card"><h3>🎮 Top Games</h3><p>PUBG, Free Fire, Ludo Star, Subway Surfers</p><button class="btn">Play Games</button></div>
+<div class="card"><h3>🎬 Videos Zone</h3><p>Trending & Funny Videos Dekho</p><button class="btn">Watch Videos</button></div>
+<div class="card"><h3>👥 Social Zone</h3><p>Doston Se Milo, Chat Karo</p><button class="btn">Join Social</button></div>
+<div class="card"><h3>🌐 Websites</h3><p>Best Websites Ek Jagah</p><button class="btn">Visit Websites</button></div>
+<div class="footer">Made by Rizwan - Smart Zone © 2026</div>
+</body>
+</html>
